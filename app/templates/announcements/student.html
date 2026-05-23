@@ -1,0 +1,73 @@
+{% extends "student_dashboard.html" %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='announcements_student.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="announcements-page student-ann-page">
+  <h2 class="ann-section-title">Announcements</h2>
+
+  <section class="ann-list-panel full">
+    {% if announcements %}
+      {% for a in announcements %}
+      <article class="ann-card">
+        <header class="ann-card-header">
+          <h3 class="ann-title">{{ a.title }}</h3>
+          <span class="ann-meta">
+            {{ a.created_by.role|capitalize if a.created_by else 'System' }} • {{ a.created_at }}
+            {% if a.type == 'assignment' and a.due_at %} • Due: {{ a.due_at }}{% endif %}
+          </span>
+        </header>
+
+        <p class="ann-body">{{ a.body }}</p>
+
+        {% set attachments = a.attachments.all() %}
+        {% if attachments %}
+        <div class="ann-attachments">
+          {% for f in attachments %}
+          <a href="{{ f.url }}" target="_blank" class="ann-attachment-link">{{ f.filename }}</a>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if a.type == 'assignment' %}
+        <div class="ann-assignment-turnin">
+          <form class="ann-submit-form" method="post" enctype="multipart/form-data" action="{{ url_for('announcements.student_submit', ann_id=a.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label>Turn in (before deadline)
+              <input type="file" name="file" required>
+            </label>
+            <button type="submit">Submit</button>
+          </form>
+        </div>
+        {% endif %}
+
+        <details class="ann-discussion">
+          <summary>Discussion</summary>
+          <div class="ann-comments">
+            {% set comments = a.comments.all() %}
+            {% if comments %}
+              {% for c in comments %}
+                <div class="ann-comment">
+                  <span class="who">{{ c.author.role|capitalize if c.author else 'User' }}:</span>
+                  <span class="text">{{ c.body }}</span>
+                </div>
+              {% endfor %}
+            {% else %}
+              <p class="ann-no-comments">No comments yet.</p>
+            {% endif %}
+          </div>
+          <form class="ann-comment-form" method="post" action="{{ url_for('announcements.add_comment', ann_id=a.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="text" name="comment" placeholder="Ask a question..." required>
+            <button type="submit">Send</button>
+          </form>
+        </details>
+      </article>
+      {% endfor %}
+    {% else %}
+      <p class="ann-empty">No announcements available yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

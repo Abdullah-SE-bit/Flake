@@ -1,0 +1,91 @@
+{% extends "teacher_dashboard.html" if teacher else "admin_dashboard.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='announcements_teacher.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="announcements-page">
+  <section class="ann-form-panel">
+    <h2 class="ann-section-title">New announcement</h2>
+
+    <form method="post"
+          action="{{ url_for('announcements.teacher_create') if teacher else url_for('announcements.admin_create') }}"
+          enctype="multipart/form-data"
+          class="ann-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <label>Audience
+        <select name="audience_role">
+          <option value="student">Students</option>
+          <option value="teacher">Teachers</option>
+          <option value="all">All</option>
+        </select>
+      </label>
+
+      {% if courses and teacher %}
+      <label>Course (optional)
+        <select name="course_id">
+          <option value="">All courses</option>
+          {% for c in courses %}
+            <option value="{{ c.id }}">{{ c.course_code }} - {{ c.course_name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      {% endif %}
+
+      <label>Type
+        <select name="type">
+          <option value="text">General</option>
+          <option value="assignment">Assignment</option>
+        </select>
+      </label>
+
+      <label>Title
+        <input type="text" name="title" required>
+      </label>
+
+      <label>Message
+        <textarea name="body" rows="4" required></textarea>
+      </label>
+
+      <label>Batch (optional)
+        <select name="batch_id">
+          <option value="">All batches</option>
+          {% for b in batches %}
+            <option value="{{ b.id }}">{{ b.code }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>Department (optional)
+        <select name="department_id">
+          <option value="">All departments</option>
+          {% for d in departments %}
+            <option value="{{ d.id }}">{{ d.code }} - {{ d.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>Section (optional)
+        <select name="section_id">
+          <option value="">All sections</option>
+          {% for s in sections %}
+            <option value="{{ s.id }}">{{ s.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>Due date (for assignments)
+        <input type="datetime-local" name="due_at">
+      </label>
+
+      <label>Attachments (optional)
+        <input type="file" name="files" multiple>
+      </label>
+
+      <button type="submit" class="btn-primary-main">Post</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

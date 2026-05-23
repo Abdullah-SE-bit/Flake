@@ -1,0 +1,152 @@
+{% extends "teacher_dashboard.html" %}
+{% block title %}Inbox{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='inbox.css') }}">
+
+<div class="inbox-app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="me">
+        <div class="avatar">{{ teacher.name[0]|upper if teacher and teacher.name else 'T' }}</div>
+        <div class="me-info">
+          <div class="me-name">{{ teacher.name if teacher else current_user.username }}</div>
+          <div class="me-status">Online</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="search">
+      <input type="search" id="contactSearch" placeholder="Search students..." />
+    </div>
+
+    <div class="contacts" id="contactsList">
+      {% for c in contacts %}
+      <div class="contact-item" data-id="{{ c.user_id }}" data-name="{{ c.name }}">
+        <div class="contact-left">
+          <div class="contact-avatar">{{ c.name[0]|upper }}</div>
+        </div>
+        <div class="contact-mid">
+          <div class="contact-name">{{ c.name }}</div>
+          <div class="contact-last">{{ c.identifier }}</div>
+        </div>
+      </div>
+      {% else %}
+      <div class="no-contacts">No students found.</div>
+      {% endfor %}
+    </div>
+  </aside>
+
+  <main class="chat-area" id="chatArea">
+    <div class="chat-header" id="chatHeader">
+      <div class="header-left">
+        <div class="chat-avatar" id="chatAvatar">?</div>
+        <div class="chat-meta">
+          <div class="chat-name" id="chatName">Select a student</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="messages-wrap" id="messagesWrap">
+      <div class="messages-empty">Choose a student to start messaging.</div>
+    </div>
+
+    <form id="messageForm" class="message-form" autocomplete="off" onsubmit="return false;">
+      <input type="text" id="messageInput" placeholder="Type a message" />
+      <button type="submit" id="sendBtn" class="send-btn">Send</button>
+    </form>
+  </main>
+</div>
+
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"
+  integrity="sha384-FKqR7g5SGTS4L6XhF6+7TcvCps+hOxM5B1e3K7QpRk2pl3LL3s2t2Xph2vJrV5lD"
+  crossorigin="anonymous"></script>
+
+<script>
+(() => {
+  const userId = {{ current_user.id }};
+  const contactsListEl = document.getElementById('contactsList');
+  const messagesWrap = document.getElementById('messagesWrap');
+  const chatNameEl = document.getElementById('chatName');
+  const chatAvatarEl = document.getElementById('chatAvatar');
+  const messageInput = document.getElementById('messageInput');
+  const sendBtn = document.getElementById('sendBtn');
+
+  let activeContactId = null;
+  const socket = io();
+
+  socket.on('receive_message', data => {
+    const peerId = data.sender_id === userId ? data.receiver_id : data.sender_id;
+    const isActive = (String(peerId) === String(activeContactId));
+    if (isActive) {
+      appendMessageElement(data, data.sender_id === userId);
+      scrollToBottom();
+    }
+  });
+
+  function clearMessages() {
+    messagesWrap.innerHTML = '';
+  }
+
+  function appendMessageElement(msg, isMine) {
+    const row = document.createElement('div');
+    row.className = 'msg-row ' + (isMine ? 'mine' : 'their');
+    const bubble = document.createElement('div');
+    bubble.className = 'msg-bubble';
+    bubble.textContent = msg.message || '';
+    row.appendChild(bubble);
+    messagesWrap.appendChild(row);
+  }
+
+  function scrollToBottom() {
+    messagesWrap.scrollTop = messagesWrap.scrollHeight;
+  }
+
+  contactsListEl.addEventListener('click', e => {
+    let elNode = e.target;
+    while (elNode && !elNode.classList.contains('contact-item')) {
+      elNode = elNode.parentElement;
+    }
+    if (!elNode) return;
+    const cid = elNode.dataset.id;
+    openChatWith(cid, elNode.dataset.name);
+  });
+
+  function openChatWith(contactId, name) {
+    if (!contactId) return;
+    activeContactId = contactId;
+    chatNameEl.textContent = name;
+    chatAvatarEl.textContent = name[0] ? name[0].toUpperCase() : '?';
+    clearMessages();
+    fetch(`/messages/conversation/${encodeURIComponent(contactId)}?format=json`)
+      .then(r => r.ok ? r.json() : [])
+      .then(data => {
+        if (!Array.isArray(data) || data.length === 0) {
+          messagesWrap.innerHTML = '<div class="messages-empty">No messages yet.</div>';
+        } else {
+          data.forEach(m => appendMessageElement(m, m.sender_id === userId));
+        }
+        scrollToBottom();
+      })
+      .catch(() => {
+        messagesWrap.innerHTML = '<div class="messages-empty">Unable to load chat.</div>';
+      });
+  }
+
+  sendBtn.addEventListener('click', sendMessage);
+  messageInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  function sendMessage() {
+    const txt = messageInput.value && messageInput.value.trim();
+    if (!txt || !activeContactId) return;
+    socket.emit('send_message', { receiver_id: activeContactId, message: txt });
+    messageInput.value = '';
+  }
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "student_dashboard.html" %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='feedback_styles.css') }}" />
+{% endblock %}
+
+{% block content %}
+  <div class="breadcrumb">
+    <span>Home</span> &gt; <span>Course Feedback</span>
+  </div>
+
+  <div class="page-header">
+    <h2>Course Feedback</h2>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Code</th>
+          <th>Course Name</th>
+          <th style="text-align: center;">Teacher</th>
+          <th style="text-align: center;">Status</th>
+          <th style="text-align: center;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if courses %}
+          {% for course in courses %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ course.course_code }}</td>
+              <td>{{ course.course_name }}</td>
+              <td style="text-align: center;">{{ course.teacher_name }}</td>
+              <td style="text-align: center;">
+                {% if course.submitted %}
+                  <span class="status-submitted">Submitted</span>
+                {% else %}
+                  <span class="status-pending">Pending</span>
+                {% endif %}
+              </td>
+              <td style="text-align: center;">
+                {% if not course.submitted and course.teacher_id %}
+                  <a href="{{ url_for('feedback.student_submit', course_id=course.course_id, teacher_id=course.teacher_id) }}" class="btn btn-primary">
+                    Submit Feedback
+                  </a>
+                {% else %}
+                  <span class="status-submitted">-</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="6" style="padding: 40px; text-align: center; color: #999;">
+              No courses available for feedback
+            </td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

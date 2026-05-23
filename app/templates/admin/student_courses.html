@@ -1,0 +1,45 @@
+{% extends "admin_dashboard.html" %}
+
+{% block content %}
+<section class="content-section">
+  <h2>Student Courses List</h2>
+
+  <form method="get" class="search-form">
+    <label for="student_id">Select student:</label>
+    <select name="student_id" id="student_id" onchange="this.form.submit()">
+      <option value="">-- choose --</option>
+      {% for s in students %}
+        <option value="{{ s.id }}" {% if selected and selected.id == s.id %}selected{% endif %}>
+          {{ s.roll_no }} - {{ s.name }}
+        </option>
+      {% endfor %}
+    </select>
+  </form>
+
+  {% if selected %}
+    <h3>{{ selected.roll_no }} - {{ selected.name }}</h3>
+    {% if enrollments %}
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Course Code</th>
+            <th>Course Name</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for e in enrollments %}
+            <tr>
+              <td>{{ e.course.course_code if e.course else '' }}</td>
+              <td>{{ e.course.course_name if e.course else '' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No active enrollments found.</p>
+    {% endif %}
+  {% else %}
+    <p>Select a student to view courses.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'teacher_dashboard.html' %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='feedback_styles.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <span>Home</span> > <span>Course Feedback</span>
+</div>
+
+<div class="page-header">
+    <h2>Course Feedback Summary</h2>
+    <p>Average ratings per course</p>
+</div>
+
+{% if feedback %}
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>Course Code</th>
+        <th>Course Name</th>
+        <th>Feedback Count</th>
+        <th>Avg Teaching Quality</th>
+        <th>Avg Course Content</th>
+        <th>Avg Teacher Rating</th>
+        <th>Avg Difficulty</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in feedback %}
+        <tr>
+          <td>{{ row.course_code }}</td>
+          <td>{{ row.course_name }}</td>
+          <td>{{ row.feedback_count }}</td>
+          <td>{{ row.avg_teaching_quality }}</td>
+          <td>{{ row.avg_course_content }}</td>
+          <td>{{ row.avg_teacher_rating }}</td>
+          <td>{{ row.avg_difficulty }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No feedback submitted yet.</p>
+{% endif %}
+{% endblock %}

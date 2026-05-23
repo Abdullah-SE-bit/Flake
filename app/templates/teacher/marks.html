@@ -1,0 +1,72 @@
+{% extends "teacher_dashboard.html" %}
+
+{% block title %}Teacher - Marks{% endblock %}
+
+{% block content %}
+  <div class="breadcrumb"><span>Home</span> &gt; <span>Marks</span></div>
+  <div class="page-header"><h2>Manage Marks</h2></div>
+
+  {% if courses %}
+    {% for c in courses %}
+      <div class="course-info-box">
+        <div class="course-info-grid">
+          <div>
+            <div class="course-info-label">Course</div>
+            <div class="course-info-value">{{ c.course_code }} - {{ c.course_name }}</div>
+          </div>
+          <div>
+            <a class="btn-primary" href="{{ url_for('teacher.create_mark_item', course_id=c.course_id) }}">+ Create Mark Item</a>
+          </div>
+        </div>
+
+        <div class="table-container" style="margin-top: 15px;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Category</th>
+                <th>Title</th>
+                <th>Total</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% set items = items_by_course.get(c.course_id, []) %}
+              {% if items %}
+                {% for it in items %}
+                  <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ it.category }}</td>
+                    <td>{{ it.title or (it.category ~ ' ' ~ it.item_no) }}</td>
+                    <td style="text-align:center">{{ it.total_marks }}</td>
+                    <td style="text-align:center">
+                      <a class="btn-primary" href="{{ url_for('teacher.add_marks', item_id=it.id) }}">Enter Marks</a>
+                      <a class="btn-primary" href="{{ url_for('teacher.edit_mark_item', item_id=it.id) }}">Edit</a>
+                      <form method="post"
+                            action="{{ url_for('teacher.delete_mark_item', item_id=it.id) }}"
+                            style="display:inline;">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="btn-primary"
+                                onclick="return confirm('Delete this item and its marks?')">
+                          Delete
+                        </button>
+                      </form>
+                    </td>
+                  </tr>
+                {% endfor %}
+              {% else %}
+                <tr>
+                  <td colspan="5" style="padding:40px; text-align:center; color:#999;">
+                    No mark items yet
+                  </td>
+                </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No courses assigned.</p>
+  {% endif %}
+{% endblock %}

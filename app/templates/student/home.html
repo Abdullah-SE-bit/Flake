@@ -1,0 +1,94 @@
+{% extends "student_dashboard.html" %}
+
+{% block title %}student Home{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='home_T.css') }}">
+
+<div class="container">
+  <h1 class="main-heading">Student Information</h1>
+
+  <!-- ===== University Information ===== -->
+  <h2 class="section-heading">University Information</h2>
+  <table class="info-table">
+    <tr>
+      <th>Roll No</th>
+      <td>{{ student.roll_no }}</td>
+    </tr>
+    <tr>
+      <th>Name</th>
+      <td>{{ student.name }}</td>
+    </tr>
+    <tr>
+      <th>Gender</th>
+      <td>{{ student.gender }}</td>
+    </tr>
+    <tr>
+      <th>Batch</th>
+      <td>{{ student.batch.code if student.batch else 'N/A' }}</td>
+    </tr>
+    <tr>
+      <th>Degree</th>
+      <td>{{ student.department.name if student.department else 'N/A' }}</td>
+    </tr>
+    <tr>
+      <th>Section</th>
+      <td>{{ student.section.name if student.section else 'N/A' }}</td>
+    </tr>
+    <tr>
+      <th>Status</th>
+      <td>Current</td>
+    </tr>
+  </table>
+
+  <!-- ===== Personal Information ===== -->
+  <h2 class="section-heading">Personal Information</h2>
+  <table class="info-table">
+    <tr>
+      <th>Name</th>
+      <td>{{ student.name }}</td>
+    </tr>
+    <tr>
+      <th>Gender</th>
+      <td>{{ student.gender }}</td>
+    </tr>
+    <tr>
+      <th>Date of Birth</th>
+      <td>{{ student.dob or '' }}</td>
+    </tr>
+    <tr>
+      <th>CNIC</th>
+      <td>{{ student.cnic or '' }}</td>
+    </tr>
+    <tr>
+      <th>Email</th>
+      <td>{{ student.email or '' }}</td>
+    </tr>
+    <tr>
+      <th>Mobile No</th>
+      <td>{{ student.mobile_no or '' }}</td>
+    </tr>
+  </table>
+
+  <!-- ===== Contact Information ===== -->
+  <h2 class="section-heading">Contact Information</h2>
+  <table class="info-table">
+    <tr>
+      <th>Current Address</th>
+      <td>{{ student.current_address or '' }}</td>
+    </tr>
+    <tr>
+      <th>Permanent Address</th>
+      <td>{{ student.permanent_address or '' }}</td>
+    </tr>
+    <tr>
+      <th>Home Phone</th>
+      <td>{{ student.home_phone or '' }}</td>
+    </tr>
+    <tr>
+      <th>Postal Code</th>
+      <td>{{ student.postal_code or '' }}</td>
+    </tr>
+  </table>
+</div>
+{% endblock %}

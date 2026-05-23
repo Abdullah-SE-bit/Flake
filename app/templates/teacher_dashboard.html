@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='portal_template.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Teacher Dashboard</title>
+    {% block extra_css %}{% endblock %}
+  </head>
+
+  <body>
+    <header>
+      <button class="left-btn" id="menuToggle">&#9776;</button>
+      <h1 class="portal-title"><b>Teacher Portal</b></h1>
+      <div class="user-info">
+        <span>
+          Welcome,
+          {% if current_user.is_authenticated and current_user.teacher %}
+            {{ current_user.teacher.name }}
+          {% else %}
+            {{ current_user.username if current_user.is_authenticated else 'Teacher' }}
+          {% endif %}
+        </span>
+        <button class="options-btn" id="optionsToggle">&#8942;</button>
+        <div class="dropdown" id="optionsMenu">
+          <a href="{{ url_for('auth.change_password') }}"><i class="fa-solid fa-pen-to-square"></i> Change Password</a>
+          <a href="{{ url_for('auth.logout') }}"><i class="fa-solid fa-power-off"></i> Logout</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="side-panel" id="sidePanel">
+      <button class="inside-btn" id="insideMenuToggle">&#9776;</button>
+      <a href="{{ url_for('teacher.home') }}"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="{{ url_for('messaging.teacher_inbox') }}"><i class="fa-solid fa-inbox"></i> Inbox</a>
+      <a href="{{ url_for('teacher.courses') }}"><i class="fa-solid fa-book-open"></i> Course List</a>
+      <a href="{{ url_for('teacher.students') }}"><i class="fa-solid fa-users"></i> Student List</a>
+      <a href="{{ url_for('announcements.teacher_view') }}"><i class="fa-solid fa-bullhorn"></i> Announcements</a>
+      <a href="{{ url_for('teacher.attendance') }}"><i class="fa-solid fa-clipboard-check"></i> Attendance</a>
+      <a href="{{ url_for('teacher.marks') }}"><i class="fa-solid fa-list-check"></i> Marks</a>
+      <a href="{{ url_for('feedback.teacher_view') }}"><i class="fa-solid fa-calendar-days"></i> View Feedback</a>
+      <a href="{{ url_for('teacher.timetable') }}"><i class="fa-solid fa-calendar-days"></i> Timetable</a>
+    </div>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <script>
+      const optionsToggle = document.getElementById('optionsToggle');
+      const optionsMenu = document.getElementById('optionsMenu');
+
+      optionsToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        optionsMenu.style.display =
+          optionsMenu.style.display === 'block' ? 'none' : 'block';
+      });
+
+      window.addEventListener('click', (e) => {
+        if (!optionsToggle.contains(e.target) && !optionsMenu.contains(e.target)) {
+          optionsMenu.style.display = 'none';
+        }
+      });
+
+      const menuToggle = document.getElementById('menuToggle');
+      const insideMenuToggle = document.getElementById('insideMenuToggle');
+      const sidePanel = document.getElementById('sidePanel');
+
+      function togglePanel(e) {
+        e.stopPropagation();
+        sidePanel.classList.toggle('open');
+      }
+
+      menuToggle.addEventListener('click', togglePanel);
+      insideMenuToggle.addEventListener('click', togglePanel);
+
+      window.addEventListener('click', (e) => {
+        if (!sidePanel.contains(e.target) && !menuToggle.contains(e.target)) {
+          sidePanel.classList.remove('open');
+        }
+      });
+    </script>
+  </body>
+</html>

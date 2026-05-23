@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='portal_template.css') }}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}" />
+    <title>Student Dashboard</title>
+    {% block extra_css %}{% endblock %}
+  </head>
+
+  <body>
+    <header>
+      <button class="left-btn" id="menuToggle">&#9776;</button>
+      <h1 class="portal-title"><b>Student Portal</b></h1>
+      <div class="user-info">
+        <span>
+          Welcome,
+          {% if current_user.is_authenticated and current_user.student %}
+            {{ current_user.student.name }}
+          {% else %}
+            {{ current_user.username if current_user.is_authenticated else 'Student' }}
+          {% endif %}
+        </span>
+        <button class="options-btn" id="optionsToggle">&#8942;</button>
+        <div class="dropdown" id="optionsMenu">
+          <a href="{{ url_for('auth.change_password') }}"><i class="fa-solid fa-pen-to-square"></i> Change Password</a>
+          <a href="{{ url_for('auth.logout') }}"><i class="fa-solid fa-power-off"></i> Logout</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="side-panel" id="sidePanel">
+      <button class="inside-btn" id="insideMenuToggle">&#9776;</button>
+      <a href="{{ url_for('student.home') }}"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="{{ url_for('student.course_registration') }}"><i class="fa-solid fa-file-lines"></i> Course Registration</a>
+      <a href="{{ url_for('student.attendance') }}"><i class="fa-solid fa-list-check"></i> Attendance</a>
+      <a href="{{ url_for('student.marks') }}"><i class="fa-solid fa-list-check"></i> Marks</a>
+      <a href="{{ url_for('student.admit_card') }}"><i class="fa-solid fa-file-lines"></i> Print Admit Card</a>
+      <a href="{{ url_for('student.transcript') }}"><i class="fa-solid fa-file-lines"></i> Transcript</a>
+      <a href="{{ url_for('student.fee') }}"><i class="fa-solid fa-coins"></i> Fee Details</a>
+      <a href="{{ url_for('feedback.student_list') }}"><i class="fa-solid fa-list-check"></i> Feedback</a>
+      <a href="{{ url_for('student.timetable') }}"><i class="fa-solid fa-clock"></i> Timetable</a>
+      <a href="{{ url_for('messaging.student_inbox') }}"><i class="fa-solid fa-inbox"></i> Inbox</a>
+      <a href="{{ url_for('announcements.student_view') }}"><i class="fa-solid fa-bullhorn"></i> Announcements</a>
+      <a href="{{ url_for('student.study_plan') }}"><i class="fa-solid fa-calendar-days"></i> Tentative Study Plan</a>
+    </div>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <script>
+      const optionsToggle = document.getElementById('optionsToggle');
+      const optionsMenu = document.getElementById('optionsMenu');
+
+      optionsToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        optionsMenu.style.display =
+          optionsMenu.style.display === 'block' ? 'none' : 'block';
+      });
+
+      window.addEventListener('click', (e) => {
+        if (!optionsToggle.contains(e.target) && !optionsMenu.contains(e.target)) {
+          optionsMenu.style.display = 'none';
+        }
+      });
+
+      const menuToggle = document.getElementById('menuToggle');
+      const insideMenuToggle = document.getElementById('insideMenuToggle');
+      const sidePanel = document.getElementById('sidePanel');
+
+      function togglePanel(e) {
+        e.stopPropagation();
+        sidePanel.classList.toggle('open');
+      }
+
+      menuToggle.addEventListener('click', togglePanel);
+      insideMenuToggle.addEventListener('click', togglePanel);
+
+      window.addEventListener('click', (e) => {
+        if (!sidePanel.contains(e.target) && !menuToggle.contains(e.target)) {
+          sidePanel.classList.remove('open');
+        }
+      });
+    </script>
+  </body>
+</html>

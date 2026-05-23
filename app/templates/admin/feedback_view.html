@@ -1,0 +1,72 @@
+{% extends "admin_dashboard.html" %}
+
+{% block content %}
+<section class="content-section">
+  <h2>Feedback</h2>
+
+  <form method="get" class="search-form">
+    <label for="course_id">Course:</label>
+    <select name="course_id" id="course_id">
+      <option value="">All</option>
+      {% for c in courses %}
+        <option value="{{ c.id }}" {% if request.args.get('course_id', type=int) == c.id %}selected{% endif %}>
+          {{ c.course_code }} - {{ c.course_name }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <label for="teacher_id">Teacher:</label>
+    <select name="teacher_id" id="teacher_id">
+      <option value="">All</option>
+      {% for t in teachers %}
+        <option value="{{ t.id }}" {% if request.args.get('teacher_id', type=int) == t.id %}selected{% endif %}>
+          {{ t.teacher_code }} - {{ t.name }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <button type="submit">Apply</button>
+  </form>
+
+  {% if feedback %}
+    {% for fb in feedback %}
+      <div class="feedback-card">
+        <div class="feedback-header">
+          <div class="feedback-course-name">
+            {{ fb.course.course_code if fb.course else '' }} - {{ fb.course.course_name if fb.course else '' }}
+          </div>
+          <div class="feedback-date">{{ fb.submitted_at.strftime('%Y-%m-%d') if fb.submitted_at else '' }}</div>
+        </div>
+
+        <div class="ratings-grid">
+          <div class="rating-item">
+            <span class="rating-item-label">Teaching Quality:</span>
+            <span>{{ fb.teaching_quality or '-' }}</span>
+          </div>
+          <div class="rating-item">
+            <span class="rating-item-label">Course Content:</span>
+            <span>{{ fb.course_content or '-' }}</span>
+          </div>
+          <div class="rating-item">
+            <span class="rating-item-label">Difficulty:</span>
+            <span>{{ fb.difficulty_level or '-' }}</span>
+          </div>
+          <div class="rating-item">
+            <span class="rating-item-label">Teacher Rating:</span>
+            <span>{{ fb.teacher_rating or '-' }}</span>
+          </div>
+        </div>
+
+        {% if fb.suggestions %}
+          <div class="suggestions-box">
+            <div class="suggestions-title">Suggestions</div>
+            <div class="suggestions-text">{{ fb.suggestions }}</div>
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No feedback found for the current filters.</p>
+  {% endif %}
+</section>
+{% endblock %}

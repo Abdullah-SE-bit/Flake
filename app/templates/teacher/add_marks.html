@@ -1,0 +1,51 @@
+{% extends "teacher_dashboard.html" %}
+
+{% block title %}Enter Marks - {{ item.title or (item.category ~ ' ' ~ item.item_no) }}{% endblock %}
+
+{% block content %}
+  <div class="breadcrumb">
+    <span>Home</span> &gt; <span>Enter Marks</span>
+  </div>
+
+  <div class="page-header">
+    <h2>Enter Marks - {{ item.title or (item.category ~ ' ' ~ item.item_no) }}</h2>
+    <p>Course: {{ item.course.course_code if item.course else '' }} | Total: {{ item.total_marks }}</p>
+  </div>
+
+  <div class="table-container" style="padding:20px;">
+    <form method="post" class="teacher-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th style="text-align:center">Obtained</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in students %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ s.roll_no }}</td>
+              <td>{{ s.name }}</td>
+              <td style="text-align:center">
+                <input type="number"
+                       name="marks_{{ s.student_id }}"
+                       min="0"
+                       max="{{ item.total_marks }}"
+                       value="{{ s.obtained if s.obtained is not none else '' }}" />
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div style="margin-top:15px;" class="button-container">
+        <button class="btn-primary" type="submit">Save Marks</button>
+        <a class="btn-secondary" href="{{ url_for('teacher.marks') }}">Back</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

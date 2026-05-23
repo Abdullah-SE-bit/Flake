@@ -1,0 +1,581 @@
+/* =================== BASE STYLES =================== */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #E4EBEB;
+  color: #333;
+}
+
+header {
+  background-color: #124DB5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  color: white;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.left-btn, .options-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  position: relative;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 60px;
+  right: 0;
+  background-color: #ffffff;
+  color: #000;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  width: 180px;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.dropdown a {
+  display: block;
+  padding: 12px 16px;
+  text-decoration: none;
+  color: #124DB5;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.dropdown a:hover {
+  background-color: #f0f0f0;
+}
+
+main {
+  padding: 40px;
+  text-align: center;
+}
+
+/* =================== SIDE PANEL =================== */
+.side-panel {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  background-color: #124DB5;
+  overflow-x: hidden;
+  transition: 0.4s;
+  padding-top: 60px;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.side-panel a {
+  padding: 15px 25px;
+  text-decoration: none;
+  font-size: 18px;
+  color: white;
+  display: block;
+  transition: 0.3s;
+}
+
+.side-panel a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  padding-left: 35px;
+}
+
+/* When open */
+.side-panel.open {
+  width: 250px;
+}
+
+.side-panel a i {
+  margin-right: 10px;
+  width: 20px;
+}
+
+/* --- Additional styles for inside toggle button --- */
+.side-panel .inside-btn {
+  align-self: flex-start;
+  margin: 10px 0 20px 15px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Ensure smooth open/close */
+.side-panel {
+  transition: left 0.3s ease, width 0.4s ease;
+}
+
+/* Make sure icons align properly */
+.side-panel a {
+  display: flex;
+  align-items: center;
+}
+
+.side-panel a i {
+  margin-right: 10px;
+  width: 20px;
+}
+
+.inside-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.inside-btn:hover {
+  color: #ddd;
+}
+
+.dropdown a i {
+  margin-right: 8px;
+  width: 18px;
+}
+
+/* =================== HEADER TITLE =================== */
+.portal-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #124DB5, #124DB5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 22px;
+  margin-right: 15px;
+}
+
+/* =================== CONTENT BLOCKS =================== */
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a237e;
+}
+
+.subtext {
+  font-size: 14px;
+  color: #546e7a;
+}
+
+.semester-block {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin-bottom: 25px;
+  border-left: 6px solid #124DB5;
+}
+
+.semester-header h2 {
+  margin: 0 0 12px 0;
+  color: #1b5e20;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  background-color: #124DB5;
+  color: white;
+}
+
+tr:hover td {
+  background: #f1f1f1;
+}
+
+.container {
+  width: 80%;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+}
+
+h2 {
+  border-bottom: 2px solid #124DB5;
+  padding-bottom: 5px;
+  margin-top: 30px;
+}
+
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.info-table th {
+  text-align: left;
+  background-color: #124DB5;
+  color: white;
+  padding: 10px;
+  width: 25%;
+}
+
+.info-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+}
+
+ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+/* =================== RESPONSIVE FIXES =================== */
+@media (max-width: 992px) {
+  header {
+    padding: 10px 20px;
+  }
+
+  .portal-title {
+    font-size: 1.2rem;
+    position: static;
+    transform: none;
+    text-align: center;
+    flex: 1;
+  }
+
+  .user-info span {
+    display: none; /* hide username on tablets */
+  }
+
+  main {
+    padding: 20px;
+  }
+
+  .container {
+    width: 95%;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .user-info {
+    margin-top: 10px;
+  }
+
+  .side-panel.open {
+    width: 220px;
+  }
+
+  table, th, td {
+    font-size: 12px;
+  }
+
+  .semester-block {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  header {
+    padding: 8px 12px;
+  }
+
+  .portal-title {
+    font-size: 1rem;
+  }
+
+  .left-btn, .options-btn {
+    font-size: 20px;
+  }
+
+  main {
+    padding: 15px;
+  }
+
+  .side-panel.open {
+    width: 180px;
+  }
+
+  .side-panel a {
+    font-size: 16px;
+    padding: 12px 20px;
+  }
+
+  th, td {
+    padding: 8px 6px;
+  }
+}
+
+/* ===== Admit Card ===== */
+
+.admit-container {
+  background: #fff;
+  padding: 20px;
+  margin: 10px auto;
+  max-width: 900px;
+  box-shadow: 0 0 6px rgba(0,0,0,0.1);
+}
+
+.admit-header {
+  text-align: center;
+  border-bottom: 2px solid #333;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.admit-header h2 {
+  margin: 0;
+}
+
+.admit-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.admit-meta div {
+  width: 48%;
+  margin-bottom: 5px;
+}
+
+.admit-label {
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.admit-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.admit-table th,
+.admit-table td {
+  border: 1px solid #ccc;
+  padding: 6px 8px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.admit-footer {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.print-btn {
+  margin: 10px 0;
+  text-align: right;
+}
+
+.print-btn button {
+  background: #1565c0;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Print rules */
+@media print {
+  header,
+  .side-panel,
+  .breadcrumb,
+  .print-btn {
+    display: none !important;
+  }
+  body {
+    margin: 0;
+    background: #fff;
+  }
+  .admit-container {
+    box-shadow: none;
+    margin: 0;
+    width: 100%;
+  }
+}
+
+.dept-tabs {
+  display: flex;
+  background-color: #3f51b5; /* main bar color */
+  border-radius: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.dept-tab-btn {
+  border: none;
+  padding: 10px 18px;
+  cursor: pointer;
+  background-color: transparent;
+  color: #e0e0ff;
+  font-size: 14px;
+  outline: none;
+  transition: background-color 0.2s ease;
+}
+
+.dept-tab-btn.active {
+  background-color: rgba(255, 255, 255, 0.18); /* highlighted tab */
+  color: #ffffff;
+}
+
+.dept-tab-btn:hover {
+  background-color: rgba(255, 255, 255, 0.10);
+}
+
+.dept-tab-content {
+  background-color: #ffffff;
+  padding: 15px;
+}
+
+.dept-tab-pane {
+  display: none;
+}
+
+.dept-tab-pane.active {
+  display: block;
+}
+
+/* Search form container */
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 15px 0;
+}
+
+/* Search input */
+.search-form input[type="text"] {
+  flex: 1;
+  min-width: 220px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+/* Search button */
+.search-form button[type="submit"] {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 4px;
+  background-color: #3f51b5;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.search-form button[type="submit"]:hover {
+  background-color: #303f9f;
+}
+
+/* Clear link */
+.search-form a {
+  font-size: 13px;
+  color: #3f51b5;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+/* Generic primary button */
+.btn-primary,
+button.btn-primary {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  background-color: #3f51b5;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover,
+button.btn-primary:hover {
+  background-color: #303f9f;
+}
+
+/* Secondary link-style button */
+.btn-secondary,
+a.btn-secondary {
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  color: #3f51b5;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.btn-secondary:hover,
+a.btn-secondary:hover {
+  text-decoration: underline;
+}
+
+/* Form controls inside teacher pages */
+.table-container input[type="text"],
+.table-container input[type="number"],
+.table-container select {
+  width: 100%;
+  max-width: 350px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+/* Optional: align label + control nicely in Create Mark Item */
+.table-container .form-group {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.table-container .form-group label {
+  min-width: 220px;
+  text-align: right;
+}

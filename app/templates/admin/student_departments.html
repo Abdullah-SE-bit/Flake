@@ -1,0 +1,36 @@
+{% extends "admin_dashboard.html" %}
+
+{% block content %}
+<section class="content-section">
+  <h2>Student Departments</h2>
+
+  {% if dept_data %}
+    {% for dept, students in dept_data.items() %}
+      <h3>{{ dept.code }} - {{ dept.name }}</h3>
+      {% if students %}
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Name</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in students %}
+              <tr>
+                <td>{{ s.roll_no }}</td>
+                <td>{{ s.name }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>No students found in this department.</p>
+      {% endif %}
+      <br>
+    {% endfor %}
+  {% else %}
+    <p>No department data available.</p>
+  {% endif %}
+</section>
+{% endblock %}

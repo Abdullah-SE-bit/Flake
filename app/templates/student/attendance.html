@@ -1,0 +1,44 @@
+{% extends "student_dashboard.html" %}
+
+{% block title %}Attendance{% endblock %}
+
+{% block content %}
+  <div class="breadcrumb">
+    <span>Home</span> &gt; <span>Attendance</span>
+  </div>
+
+  <div class="card">
+    <h2>My Attendance</h2>
+
+    {% if attendance %}
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Course Code</th>
+            <th>Course Name</th>
+            <th>Total</th>
+            <th>Present</th>
+            <th>Absent</th>
+            <th>Leave</th>
+            <th>Percentage</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for rec in attendance %}
+            <tr>
+              <td>{{ rec.course_code }}</td>
+              <td>{{ rec.course_name }}</td>
+              <td>{{ rec.total_classes }}</td>
+              <td>{{ rec.present }}</td>
+              <td>{{ rec.absent }}</td>
+              <td>{{ rec.leave }}</td>
+              <td>{{ rec.percentage }}%</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No attendance records found.</p>
+    {% endif %}
+  </div>
+{% endblock %}

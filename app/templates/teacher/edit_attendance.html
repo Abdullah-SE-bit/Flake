@@ -1,0 +1,48 @@
+{% extends "teacher_dashboard.html" %}
+
+{% block title %}Edit Attendance{% endblock %}
+
+{% block content %}
+  <div class="breadcrumb">
+    <span>Home</span> &gt; <span>Attendance</span> &gt; <span>Edit</span>
+  </div>
+
+  <div class="card">
+    <h2>Edit Attendance – {{ session.course.course_code if session.course else '' }}</h2>
+    <p>Date: {{ session.session_date }} &nbsp; | &nbsp; Class No: {{ session.class_no }}</p>
+
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if records %}
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Name</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for rec in records %}
+              <tr>
+                <td>{{ rec.roll_no }}</td>
+                <td>{{ rec.name }}</td>
+                <td>
+                  <select name="status_{{ rec.record_id }}">
+                    <option value="P" {% if rec.status == 'P' %}selected{% endif %}>Present</option>
+                    <option value="A" {% if rec.status == 'A' %}selected{% endif %}>Absent</option>
+                    <option value="L" {% if rec.status == 'L' %}selected{% endif %}>Leave</option>
+                  </select>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <button type="submit" class="btn btn-primary">Update Attendance</button>
+      {% else %}
+        <p>No students found for this session.</p>
+      {% endif %}
+    </form>
+  </div>
+{% endblock %}

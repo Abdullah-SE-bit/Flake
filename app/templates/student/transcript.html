@@ -1,0 +1,54 @@
+{% extends "student_dashboard.html" %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='transcript.css') }}">
+{% endblock %}
+
+{% block content %}
+  <div class="breadcrumb">
+    <span>Home</span> &gt; <span>Transcript</span>
+  </div>
+
+  <section class="transcript">
+    <div class="transcript-header">Student Transcript</div>
+
+    {% if transcript.semesters %}
+      {% for sem_no, data in transcript.semesters.items() %}
+        <div class="semester-card">
+          <div class="semester-title">
+            Semester {{ sem_no }}
+            <div class="semester-summary">SGPA: {{ '%.2f'|format(data.sgpa) }}</div>
+          </div>
+          <table class="course-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Course Name</th>
+                <th>CrdHrs</th>
+                <th>Grade</th>
+                <th>Points</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for c in data.courses %}
+                <tr>
+                  <td>{{ c.course_code }}</td>
+                  <td class="course-name">{{ c.course_name }}</td>
+                  <td class="center">{{ c.credit_hours }}</td>
+                  <td class="center">{{ c.grade }}</td>
+                  <td class="center">{{ '%.2f'|format(c.grade_points) }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No transcript records found.</p>
+    {% endif %}
+
+    <div class="cgpa-row">
+      <div><strong>CGPA:</strong> {{ '%.2f'|format(transcript.cgpa) }}</div>
+    </div>
+  </section>
+{% endblock %}

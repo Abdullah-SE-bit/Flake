@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='portal_template.css') }}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Admin Dashboard</title>
+    {% block extra_css %}{% endblock %}
+  </head>
+
+  <body>
+    <header>
+      <button class="left-btn" id="menuToggle">&#9776;</button>
+      <h1 class="portal-title"><b>Admin Portal</b></h1>
+      <div class="user-info">
+        <span>{{ current_user.username if current_user.is_authenticated else 'Admin' }}</span>
+        <button class="options-btn" id="optionsToggle">&#8942;</button>
+        <div class="dropdown" id="optionsMenu">
+          <a href="{{ url_for('auth.change_password') }}"><i class="fa-solid fa-pen-to-square"></i> Change Password</a>
+          <a href="{{ url_for('auth.logout') }}"><i class="fa-solid fa-power-off"></i> Logout</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="side-panel" id="sidePanel">
+      <button class="left-btn inside-btn" id="closePanel">&#9776;</button>
+      <button class="inside-btn" id="insideMenuToggle">&#9776;</button>
+      <a href="{{ url_for('admin.dashboard') }}"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="{{ url_for('messaging.admin_inbox') }}"><i class="fa-solid fa-inbox"></i> Inbox</a>
+      <a href="{{ url_for('admin.teacher_courses') }}"><i class="fa-solid fa-book"></i> Teacher Courses List</a>
+      <a href="{{ url_for('admin.student_departments') }}"><i class="fa-solid fa-building-columns"></i> Student Dept. List</a>
+      <a href="{{ url_for('admin.student_courses') }}"><i class="fa-solid fa-book-open-reader"></i> Student Courses List</a>
+      <a href="{{ url_for('announcements.admin_view') }}"><i class="fa-solid fa-bullhorn"></i> Announcements</a>
+      <a href="{{ url_for('feedback.admin_view') }}"><i class="fa-solid fa-list-check"></i> Feedback</a>
+    </div>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <script>
+      const optionsToggle = document.getElementById('optionsToggle');
+      const optionsMenu = document.getElementById('optionsMenu');
+
+      optionsToggle.addEventListener('click', () => {
+        optionsMenu.style.display =
+          optionsMenu.style.display === 'block' ? 'none' : 'block';
+      });
+
+      window.addEventListener('click', (e) => {
+        if (!optionsToggle.contains(e.target) && !optionsMenu.contains(e.target)) {
+          optionsMenu.style.display = 'none';
+        }
+      });
+
+      const menuToggle = document.getElementById('menuToggle');
+      const insideMenuToggle = document.getElementById('insideMenuToggle');
+      const sidePanel = document.getElementById('sidePanel');
+      const closePanel = document.getElementById('closePanel');
+
+      function toggleSidePanel() {
+        sidePanel.classList.toggle('open');
+      }
+
+      menuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleSidePanel();
+      });
+
+      insideMenuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleSidePanel();
+      });
+
+      closePanel.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sidePanel.classList.remove('open');
+      });
+
+      window.addEventListener('click', (e) => {
+        if (!sidePanel.contains(e.target) && !menuToggle.contains(e.target)) {
+          sidePanel.classList.remove('open');
+        }
+      });
+    </script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const tabButtons = document.querySelectorAll('.dept-tab-btn');
+        const tabPanes = document.querySelectorAll('.dept-tab-pane');
+
+        function activateTab(targetId) {
+          tabButtons.forEach(btn => {
+            if (btn.getAttribute('data-target') === targetId) {
+              btn.classList.add('active');
+            } else {
+              btn.classList.remove('active');
+            }
+          });
+
+          tabPanes.forEach(pane => {
+            if (pane.id === targetId) {
+              pane.classList.add('active');
+            } else {
+              pane.classList.remove('active');
+            }
+          });
+        }
+
+        tabButtons.forEach(btn => {
+          btn.addEventListener('click', function () {
+            const targetId = this.getAttribute('data-target');
+            activateTab(targetId);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

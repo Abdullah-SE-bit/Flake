@@ -1,0 +1,104 @@
+{% extends "teacher_dashboard.html" %}
+
+{% block title %}Teacher Home{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='home_T.css') }}">
+
+<div class="container">
+  <h1 class="main-heading">Teacher Information</h1>
+
+  <!-- ===== University Information ===== -->
+  <h2 class="section-heading">University Information</h2>
+  <table class="info-table">
+    <tr>
+      <th>Teacher ID</th>
+      <td>{{ teacher.teacher_code }}</td>
+    </tr>
+    <tr>
+      <th>Name</th>
+      <td>{{ teacher.name }}</td>
+    </tr>
+    <tr>
+      <th>Gender</th>
+      <td>{{ teacher.gender }}</td>
+    </tr>
+    <tr>
+      <th>Department</th>
+      <td>{{ teacher.department.name if teacher.department else 'N/A' }}</td>
+    </tr>
+    <tr>
+      <th>Domain</th>
+      <td>{{ teacher.department.code if teacher.department else 'N/A' }}</td>
+    </tr>
+    <tr>
+      <th>Courses Taught</th>
+      <td>
+        {% if courses %}
+          <ul>
+            {% for course in courses %}
+              <li>{{ course.course_code }} - {{ course.course_name }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          No courses assigned.
+        {% endif %}
+      </td>
+    </tr>
+    <tr>
+      <th>Status</th>
+      <td>Current</td>
+    </tr>
+  </table>
+
+  <!-- ===== Personal Information ===== -->
+  <h2 class="section-heading">Personal Information</h2>
+  <table class="info-table">
+    <tr>
+      <th>Name</th>
+      <td>{{ teacher.name }}</td>
+    </tr>
+    <tr>
+      <th>Gender</th>
+      <td>{{ teacher.gender }}</td>
+    </tr>
+    <tr>
+      <th>Date of Birth</th>
+      <td>{{ teacher.dob or '' }}</td>
+    </tr>
+    <tr>
+      <th>CNIC</th>
+      <td>{{ teacher.cnic or '' }}</td>
+    </tr>
+    <tr>
+      <th>Email</th>
+      <td>{{ teacher.email or '' }}</td>
+    </tr>
+    <tr>
+      <th>Mobile No</th>
+      <td>{{ teacher.mobile_no or '' }}</td>
+    </tr>
+  </table>
+
+  <!-- ===== Contact Information ===== -->
+  <h2 class="section-heading">Contact Information</h2>
+  <table class="info-table">
+    <tr>
+      <th>Current Address</th>
+      <td>{{ teacher.current_address or '' }}</td>
+    </tr>
+    <tr>
+      <th>Permanent Address</th>
+      <td>{{ teacher.permanent_address or '' }}</td>
+    </tr>
+    <tr>
+      <th>Home Phone</th>
+      <td>{{ teacher.home_phone or '' }}</td>
+    </tr>
+    <tr>
+      <th>Postal Code</th>
+      <td>{{ teacher.postal_code or '' }}</td>
+    </tr>
+  </table>
+</div>
+{% endblock %}

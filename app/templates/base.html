@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='portal_template.css') }}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <title>{% block title %}FLAKE Portal{% endblock %}</title>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header>
+        <!-- Left button (menu) -->
+        <button class="left-btn" id="menuToggle">&#9776;</button>
+
+        <h1 class="portal-title"><b>{% block portal_title %}FLAKE Portal{% endblock %}</b></h1>
+
+        <!-- Right side: user info -->
+        <div class="user-info">
+            <span>Welcome, {% block user_display %}{{ current_user.username }}{% endblock %}</span>
+            <button class="options-btn" id="optionsToggle">&#8942;</button>
+            <div class="dropdown" id="optionsMenu">
+                <a href="{{ url_for('auth.change_password') }}"><i class="fa-solid fa-pen-to-square"></i> Change Password</a>
+                <a href="{{ url_for('auth.logout') }}"><i class="fa-solid fa-power-off"></i> Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Side Navigation Panel -->
+    <div class="side-panel" id="sidePanel">
+        <button class="inside-btn" id="insideMenuToggle">&#9776;</button>
+        {% block sidebar %}{% endblock %}
+    </div>
+
+    <main>
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-container">
+            {% for category, message in messages %}
+            <div class="flash-message flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ----- RIGHT OPTIONS MENU -----
+        const optionsToggle = document.getElementById('optionsToggle');
+        const optionsMenu = document.getElementById('optionsMenu');
+
+        optionsToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            optionsMenu.style.display =
+                optionsMenu.style.display === 'block' ? 'none' : 'block';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (!optionsToggle.contains(e.target) && !optionsMenu.contains(e.target)) {
+                optionsMenu.style.display = 'none';
+            }
+        });
+
+        // ----- LEFT SIDE PANEL -----
+        const menuToggle = document.getElementById('menuToggle');
+        const insideMenuToggle = document.getElementById('insideMenuToggle');
+        const sidePanel = document.getElementById('sidePanel');
+
+        function togglePanel(e) {
+            e.stopPropagation();
+            sidePanel.classList.toggle('open');
+        }
+
+        menuToggle.addEventListener('click', togglePanel);
+        insideMenuToggle.addEventListener('click', togglePanel);
+
+        window.addEventListener('click', (e) => {
+            if (!sidePanel.contains(e.target) && !menuToggle.contains(e.target)) {
+                sidePanel.classList.remove('open');
+            }
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

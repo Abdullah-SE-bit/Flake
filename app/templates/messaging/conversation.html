@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='inbox.css') }}">
+</head>
+<body>
+  <main style="padding: 20px;">
+    <h2>Conversation with {{ other_user.username if other_user else 'User' }}</h2>
+    <div>
+      {% if messages %}
+        {% for m in messages %}
+          <div>
+            <strong>{{ 'Me' if m.sender_id == current_user_id else other_user.username if other_user else 'User' }}:</strong>
+            {{ m.body }}
+            <span style="color:#666; font-size: 12px;">{{ m.timestamp }}</span>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No messages yet.</p>
+      {% endif %}
+    </div>
+  </main>
+</body>
+</html>

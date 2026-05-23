@@ -1,0 +1,53 @@
+{% extends "teacher_dashboard.html" %}
+
+{% block content %}
+<section class="content-section">
+  <div class="breadcrumb">
+    <span>Home</span> &gt; <span>Student List</span>
+  </div>
+
+  <h2>My Students</h2>
+
+  {% if courses %}
+    <form method="get" class="search-form">
+      <label for="course_id">Course:</label>
+      <select name="course_id" id="course_id" onchange="this.form.submit()">
+        <option value="">-- select --</option>
+        {% for c in courses %}
+          <option value="{{ c.course_id }}" {% if selected_course and selected_course.id == c.course_id %}selected{% endif %}>
+            {{ c.course_code }} - {{ c.course_name }}
+          </option>
+        {% endfor %}
+      </select>
+    </form>
+  {% endif %}
+
+  {% if selected_course %}
+    <h3>{{ selected_course.course_code }} - {{ selected_course.course_name }}</h3>
+    {% if students %}
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Email</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in students %}
+            <tr>
+              <td>{{ s.roll_no }}</td>
+              <td>{{ s.name }}</td>
+              <td>{{ s.email }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No students enrolled in this course.</p>
+    {% endif %}
+  {% else %}
+    <p>Select a course to view enrolled students.</p>
+  {% endif %}
+</section>
+{% endblock %}
